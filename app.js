@@ -1,0 +1,332 @@
+/* Bloom 40 landing page: language switch and early-access waitlist. */
+(function () {
+  'use strict';
+
+  // Waitlist service. FormSubmit is free and needs no account: the first sign-up
+  // sends an activation email to this address, and every sign-up after that
+  // arrives there as an email. To hide the address, replace it with the random
+  // alias FormSubmit gives you after activation.
+  var WAITLIST_ENDPOINT = 'https://formsubmit.co/ajax/bloom40.app@gmail.com';
+  var CONTACT = 'bloom40.app@gmail.com';
+
+  var AR = {
+    'nav.skip': 'انتقلي إلى التسجيل المبكر',
+    'nav.app': 'التطبيق',
+    'nav.gulf': 'صُمّم للخليج',
+    'nav.founder': 'المؤسِّسة',
+    'nav.partners': 'الشركاء',
+    'nav.lang': 'English',
+    'nav.cta': 'الوصول المبكر',
+    'hero.eyebrow': 'صحة المرأة وعافيتها · بالعربية والإنجليزية',
+    'hero.title': 'في كل فصلٍ من عمركِ… تُزهرين من جديد',
+    'hero.alt': 'In every season of your life, you bloom again.',
+    'hero.lead': 'رفيقةٌ قائمة على العلم لمرحلة ما قبل انقطاع الطمث، والتغيّرات الهرمونية، والتقدّم في العمر بصحة، صُمّمت للمرأة في قطر ودول الخليج.',
+    'hero.cta': 'انضمّي إلى الوصول المبكر',
+    'hero.cta2': 'استكشفي التطبيق',
+    'hero.badge': 'الخصوصية بالتصميم',
+    'b1.t': 'ثنائي اللغة بالتصميم',
+    'b1.d': 'كل شاشة بالعربية والإنجليزية.',
+    'b2.t': 'قائم على العلم',
+    'b2.d': 'مبنيّ على إرشادات صحية منشورة، ويراجعه مختصون قبل إصداره.',
+    'b3.t': 'صُمّم للخليج',
+    'b3.d': 'الثقافة والمطبخ والإيمان، بعنايةٍ واهتمام.',
+    'ch.kicker': 'صُمّم لهذا الفصل من حياتكِ',
+    'ch.title': 'دعمٌ للتغيّرات التي لم يُهيّئكِ لها أحد',
+    't1.t': 'ما قبل انقطاع الطمث والتغيّرات الهرمونية',
+    't1.d': 'افهمي أعراضكِ ودورتكِ ومزاجكِ مع تغيّر هرموناتكِ.',
+    't2.t': 'التقدّم في العمر بصحة',
+    't2.d': 'القوة والعظام والقلب والنوم، عادةً لطيفة في كل مرة.',
+    't3.t': 'الهدوء والتوازن',
+    't3.d': 'تنفّس وراحة وتأمّل لعقلٍ أهدأ.',
+    'app.kicker': 'من داخل التطبيق',
+    'app.title': 'شاشاتٌ حقيقية من ازهري',
+    's.home': 'يومكِ في لمحة',
+    's.track': 'تابعي الأعراض بلمسة',
+    's.summary': 'ملخّصٌ لطبيبكِ',
+    's.daily': 'طقوسكِ اليومية',
+    's.recipe': 'وصفات تناسب المطبخ الخليجي',
+    's.calm': 'الهدوء والنوم',
+    's.studios': 'استوديوهات للجسد والعقل',
+    's.ramadan': 'رفيقة رمضان',
+    'fa.tag': 'متوفر الآن',
+    'fa.1': 'متابعة الأعراض والمزاج والنوم والدورة',
+    'fa.2': 'ملخّص صحي تشاركينه مع طبيبكِ',
+    'fa.3': 'قائمة الفحوصات والاستعداد لزيارة الطبيب',
+    'fa.4': 'وصفات خليجية وخطط وجبات وقوائم مشتريات',
+    'fa.5': 'برامج منزلية للقوة والمرونة',
+    'fa.6': 'التنفّس والتأمّل والتدوين والنوم',
+    'fa.7': 'أذكار ومتابعة القرآن ورفيقة رمضان، اختيارياً',
+    'fa.8': 'قفل التطبيق وتنزيل البيانات وحذف الحساب',
+    'fn.tag': 'قريباً',
+    'fn.1': 'مكتبة صحية يراجعها مختصون',
+    'fn.2': 'دائرة ازهري: مجتمعٌ نسائي بإشراف',
+    'fn.3': 'تعليقٌ صوتي بالعربية للجلسات الموجّهة',
+    'fn.4': 'نسخٌ احتياطي سحابي مشفّر واختياري',
+    'fn.5': 'تسجيل الدخول عبر Apple وGoogle',
+    'fn.6': 'دعمٌ محلي للكويت والبحرين وعُمان',
+    'gf.kicker': 'التكيّف الثقافي',
+    'gf.title': 'صُمّم لقطر ودول الخليج',
+    'g1.t': 'العربية أولاً',
+    'g1.d': 'من اليمين إلى اليسار في كل مكان، بصوتٍ دافئ ومحترِم.',
+    'g2.t': 'المطبخ الخليجي',
+    'g2.d': 'أطباقٌ مألوفة، مع أفكارٍ للسحور والإفطار.',
+    'g3.t': 'الإيمان، إن شئتِ',
+    'g3.d': 'رفيقة رمضان ومساحةٌ إيمانية اختيارية.',
+    'g4.t': 'حركةٌ تناسب الاحتشام',
+    'g4.d': 'تمارين منزلية، مع خيار مدرّبة بالحجاب.',
+    'g5.t': 'دعمٌ محلي',
+    'g5.d': 'معلومات الطوارئ والرعاية في قطر والسعودية والإمارات.',
+    'g6.t': 'خصوصيةٌ تثقين بها',
+    'g6.d': 'صُمّم مع مراعاة قانون حماية البيانات الشخصية في قطر.',
+    'sc.kicker': 'قائم على العلم، والسلامة أولاً',
+    'sc.title': 'إرشاداتٌ تثقين بها',
+    'sc.1': 'يستند المحتوى الصحي إلى إرشادات منشورة من جهاتٍ مثل منظمة الصحة العالمية وNHS وNICE.',
+    'sc.2': 'لا تظهر المواضيع الصحية في الإصدارات العامة قبل أن يراجعها مختص.',
+    'sc.3': 'ازهري ليس جهازاً طبياً، ولا يغني أبداً عن طبيبكِ.',
+    'pv.kicker': 'الخصوصية بالتصميم',
+    'pv.title': 'بياناتكِ تبقى لكِ',
+    'pv.1': 'تُحفظ سجلّاتكِ الصحية مشفّرةً على هاتفكِ، لا على خوادمنا.',
+    'pv.2': 'اقفلي التطبيق، أو نزّلي بياناتكِ، أو احذفيها في أي وقت.',
+    'pv.3': 'بلا إعلانات، ولا نبيع المعلومات الشخصية أبداً.',
+    'fd.kicker': 'المؤسِّسة',
+    'fd.name': 'د. عبير الدهاوي',
+    'fd.c1': 'جرّاحة أسنان',
+    'fd.c2': 'ماجستير في إدارة الصحة',
+    'fd.c3': 'مقيمة في قطر',
+    'fd.quote': '«أنشأتُ ازهري لكي تفهم كل امرأة في الخليج تغيّرات الأربعين وما بعدها، بخصوصية، وبلغتها، وبإرشاداتٍ تثق بها.»',
+    'pt.kicker': 'المستثمرون والشركاء الاستراتيجيون',
+    'pt.title': 'نبني الصحة الرقمية للمرأة في العالم الناطق بالعربية',
+    'pt.p.t': 'الفرصة',
+    'pt.p.d': 'ما قبل انقطاع الطمث وانقطاعه والتقدّم في العمر بصحة تمسّ كل امرأة، ومع ذلك قليلةٌ هي الأدوات الرقمية التي تتحدث العربية أو تعكس ثقافة الخليج.',
+    'pt.b.t': 'ما بنيناه',
+    'pt.b.d': 'تطبيقٌ ثنائي اللغة متكامل لأندرويد وآيفون: متابعة، وملخّصات جاهزة للطبيب، وتغذية، وحركة، وهدوء، مع الخصوصية بالتصميم.',
+    'pt.s.t': 'أين وصلنا',
+    'pt.s.1': 'التطبيق مبنيّ بالعربية والإنجليزية',
+    'pt.s.2': 'نسخة أندرويد التجريبية قيد الاختبار الخاص',
+    'pt.s.3': 'المحتوى الصحي قيد التحضير لمراجعة المختصين',
+    'pt.s.4': 'الإطلاق على Google Play وApp Store',
+    'pt.s.when': 'الموعد قيد التأكيد',
+    'pt.m.t': 'من نودّ لقاءهم',
+    'm1': 'المستثمرون',
+    'm2': 'أطباء صحة المرأة',
+    'm3': 'العيادات والمستشفيات',
+    'm4': 'جهات العمل وبرامج العافية',
+    'm5': 'شركات التأمين',
+    'm6': 'شركاء البحث العلمي',
+    'pt.cta.b': 'اطلبوا العرض الاستثماري',
+    'pt.cta.p': 'كونوا شركاءنا',
+    'fq.kicker': 'أسئلة',
+    'fq.title': 'الأسئلة الشائعة',
+    'q1': 'لمن صُمّم ازهري؟',
+    'a1': 'للمرأة في الأربعين وما بعدها، خلال مرحلة ما قبل انقطاع الطمث، وانقطاعه، والسنوات التي تليه.',
+    'q2': 'متى سيُطلق التطبيق؟',
+    'a2': 'نستعد للإطلاق على Google Play وApp Store. وعضوات الوصول المبكر يعرفن أولاً.',
+    'a2.when': 'موعد الإطلاق قيد التأكيد',
+    'q3': 'كم سيكلّف؟',
+    'a3': 'الانضمام إلى الوصول المبكر مجاني، وسنعلن الأسعار قبل الإطلاق.',
+    'q4': 'هل التطبيق كله بالعربية؟',
+    'a4': 'نعم. استخدميه كاملاً بالعربية أو الإنجليزية، وبدّلي في أي وقت.',
+    'q5': 'كيف تُحمى معلوماتي الصحية؟',
+    'a5': 'تُحفظ سجلّاتكِ الصحية مشفّرةً على هاتفكِ. يمكنكِ قفل التطبيق وتنزيل بياناتكِ وحذفها في أي وقت.',
+    'q6': 'هل ازهري استشارة طبية؟',
+    'a6': 'لا. يساعدكِ على ملاحظة أنماطكِ والاستعداد لمواعيدكِ، لكنه لا يشخّص ولا يعالج. تحدّثي دائماً إلى طبيبكِ بشأن صحتكِ.',
+    'wl.kicker': 'الوصول المبكر',
+    'wl.title': 'كوني من أوائل من يُزهرن',
+    'wl.sub': 'انضمّي إلى القائمة، وسندعوكِ لتجربة ازهري قبل وصوله إلى متاجر التطبيقات.',
+    'wl.name': 'الاسم الأول',
+    'wl.email': 'البريد الإلكتروني',
+    'wl.country': 'البلد',
+    'wl.choose': 'اختاري…',
+    'c.qa': 'قطر', 'c.sa': 'السعودية', 'c.ae': 'الإمارات', 'c.kw': 'الكويت', 'c.bh': 'البحرين', 'c.om': 'عُمان', 'c.other': 'بلدٌ آخر',
+    'wl.device': 'الهاتف',
+    'wl.iphone': 'آيفون',
+    'wl.lang': 'اللغة المفضّلة',
+    'wl.consent': 'أوافق على أن يراسلني ازهري عبر البريد الإلكتروني بخصوص الوصول المبكر، ويمكنني طلب إزالتي في أي وقت.',
+    'wl.submit': 'انضمّي إلى قائمة الوصول المبكر',
+    'wl.fine': 'نستخدم بياناتكِ فقط للتواصل معكِ بخصوص الوصول المبكر، ولا نبيعها أبداً.',
+    'wl.plink': 'إشعار الخصوصية',
+    'ft.privacy': 'إشعار الخصوصية',
+    'ft.disclaimer': 'ازهري رفيقةٌ للعافية، وليس جهازاً طبياً. لا يشخّص أي حالة ولا يعالجها ولا يقي منها، ولا يغني عن استشارة طبيبكِ.',
+    'ft.copy': '© ٢٠٢٦ Bloom 40. جميع الحقوق محفوظة.',
+    'ft.photos': 'صور نمط الحياة: Unsplash.'
+  };
+
+  var MSG = {
+    en: {
+      sending: 'Sending…',
+      required: 'Please fill in your first name, a valid email and your country, and tick the consent box.',
+      okTitle: 'Thank you, you are on the list',
+      okBody: 'We will email you when your early-access invitation is ready.',
+      err: 'Sorry, that did not go through. Please try again, or email us at ',
+      again: 'You have already joined from this device. Thank you!'
+    },
+    ar: {
+      sending: 'جارٍ الإرسال…',
+      required: 'يرجى كتابة اسمكِ الأول وبريدٍ إلكتروني صحيح واختيار بلدكِ، ثم تأكيد الموافقة.',
+      okTitle: 'شكراً لكِ، أنتِ على القائمة',
+      okBody: 'سنراسلكِ عندما تصبح دعوتكِ للوصول المبكر جاهزة.',
+      err: 'عذراً، لم يتم الإرسال. حاولي مرة أخرى، أو راسلينا على ',
+      again: 'لقد انضممتِ من هذا الجهاز من قبل. شكراً لكِ!'
+    }
+  };
+
+  var EN = {};
+  var nodes = document.querySelectorAll('[data-i]');
+  for (var i = 0; i < nodes.length; i++) EN[nodes[i].getAttribute('data-i')] = nodes[i].textContent;
+
+  var lang = 'en';
+
+  function setLang(next, save) {
+    lang = next === 'ar' ? 'ar' : 'en';
+    var dict = lang === 'ar' ? AR : EN;
+    var root = document.documentElement;
+    root.lang = lang;
+    root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute('data-i');
+      if (dict[k] != null) nodes[i].textContent = dict[k];
+    }
+    // The secondary line under the title is always in the other language.
+    var alt = document.querySelector('.hero-alt');
+    if (alt) { alt.setAttribute('lang', lang === 'ar' ? 'en' : 'ar'); alt.setAttribute('dir', lang === 'ar' ? 'ltr' : 'rtl'); }
+    var shots = document.querySelectorAll('img[data-shot]');
+    for (var j = 0; j < shots.length; j++) {
+      shots[j].src = 'assets/screens/' + lang + '-' + shots[j].getAttribute('data-shot') + '.webp';
+    }
+    document.title = lang === 'ar' ? 'ازهري | Bloom 40 — الوصول المبكر' : 'Bloom 40 | ازهري — Early access';
+    document.getElementById('langBtn').setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
+    var pl = document.querySelectorAll('.plink');
+    for (var q = 0; q < pl.length; q++) pl[q].href = 'privacy.html?lang=' + lang;
+    var radios = document.querySelectorAll('input[name=language]');
+    if (!document.getElementById('wlForm').dataset.touched) {
+      for (var r = 0; r < radios.length; r++) radios[r].checked = radios[r].value === (lang === 'ar' ? 'Arabic' : 'English');
+    }
+    if (save) { try { localStorage.setItem('bloom40.lang', lang); } catch (e) {} }
+    var u = new URL(location.href);
+    u.searchParams.set('lang', lang);
+    history.replaceState(null, '', u.pathname + u.search + u.hash);
+  }
+
+  function initialLang() {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'ar' || q === 'en') return q;
+    try { var s = localStorage.getItem('bloom40.lang'); if (s) return s; } catch (e) {}
+    return (navigator.language || '').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
+  }
+
+  document.getElementById('langBtn').addEventListener('click', function () {
+    setLang(lang === 'ar' ? 'en' : 'ar', true);
+  });
+  setLang(initialLang(), false);
+
+
+  // Screens carousel buttons
+  var rail = document.getElementById('rail');
+  var rb = document.querySelectorAll('.rail-btn');
+  for (var b = 0; b < rb.length; b++) rb[b].addEventListener('click', function (e) {
+    var d = Number(e.currentTarget.getAttribute('data-dir')) * (document.documentElement.dir === 'rtl' ? -1 : 1);
+    rail.scrollBy({ left: d * 268, behavior: 'smooth' });
+  });
+  rail.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { rail.scrollBy({ left: 268, behavior: 'smooth' }); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { rail.scrollBy({ left: -268, behavior: 'smooth' }); e.preventDefault(); }
+  });
+
+  // Gentle reveal on scroll
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var els = document.querySelectorAll('.tile, .pillar, .feat-col, .duo-card, .pt, .gulf-list li, .founder-copy, .meet');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    for (var k = 0; k < els.length; k++) { els[k].classList.add('reveal'); io.observe(els[k]); }
+  }
+
+  // Waitlist
+  var form = document.getElementById('wlForm');
+  var btn = document.getElementById('wlBtn');
+  var msg = document.getElementById('wlMsg');
+  form.addEventListener('change', function () { form.dataset.touched = '1'; });
+
+  function showThanks() {
+    var m = MSG[lang];
+    form.innerHTML = '';
+    var box = document.createElement('div');
+    box.className = 'thanks';
+    box.setAttribute('role', 'status');
+    var img = document.createElement('img');
+    img.src = 'assets/brand/lotus.svg'; img.alt = '';
+    var h = document.createElement('h3'); h.textContent = m.okTitle;
+    var p = document.createElement('p'); p.textContent = m.okBody;
+    box.appendChild(img); box.appendChild(h); box.appendChild(p);
+    form.appendChild(box);
+  }
+
+  function setMsg(text, kind, withMail) {
+    msg.className = 'msg ' + (kind || '');
+    msg.textContent = text;
+    if (withMail) {
+      var a = document.createElement('a');
+      a.href = 'mailto:' + CONTACT + '?subject=' + encodeURIComponent('Bloom 40 early access');
+      a.textContent = CONTACT;
+      a.dir = 'ltr';
+      msg.appendChild(a);
+    }
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var m = MSG[lang];
+    var name = form.elements.name, email = form.elements.email, country = form.elements.country;
+    var consent = document.getElementById('f-consent');
+    var okName = name.value.trim().length > 0;
+    var okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim());
+    var okCountry = !!country.value;
+    name.setAttribute('aria-invalid', String(!okName));
+    email.setAttribute('aria-invalid', String(!okEmail));
+    country.setAttribute('aria-invalid', String(!okCountry));
+    if (!okName || !okEmail || !okCountry || !consent.checked) { setMsg(m.required, 'err'); return; }
+    if (form.elements._honey.value) { showThanks(); return; }
+
+    var langPick = form.querySelector('input[name=language]:checked');
+    var payload = {
+      name: name.value.trim(),
+      email: email.value.trim(),
+      country: country.value,
+      phone: form.elements.device.value,
+      language: langPick ? langPick.value : '',
+      page_language: lang,
+      source: 'Website',
+      signed_up: new Date().toISOString(),
+      _subject: 'Bloom 40 early access: ' + name.value.trim(),
+      _template: 'table',
+      _captcha: 'false'
+    };
+
+    btn.disabled = true;
+    setMsg(m.sending, '');
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    fetch(WAITLIST_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; });
+    }).then(function (res) {
+      clearTimeout(timer);
+      if (res.ok && (res.j.success === true || res.j.success === 'true')) {
+        try { localStorage.setItem('bloom40.joined', '1'); } catch (e) {}
+        showThanks();
+      } else {
+        btn.disabled = false;
+        setMsg(m.err, 'err', true);
+        if (window.console) console.warn('Waitlist response', res.j);
+      }
+    }).catch(function () {
+      clearTimeout(timer);
+      btn.disabled = false;
+      setMsg(m.err, 'err', true);
+    });
+  });
+})();
