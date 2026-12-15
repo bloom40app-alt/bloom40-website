@@ -307,3 +307,16 @@ html[dir=rtl] .ribbon-track{animation-name:marquee-rtl}
 .tile{outline:1px solid rgba(232,187,114,0);outline-offset:6px;transition:outline-color .4s}
 .tile:hover{outline-color:rgba(232,187,114,.7)}
 @media (prefers-reduced-motion:reduce){.ribbon-track,.hero-copy>*,.arch,.hero-phone,.badge{animation:none}.arch img{transform:none}}
+
+/* Launch line + community CTA */
+.eyebrow{display:inline-flex;align-items:center;gap:12px;padding:9px 18px;border-radius:999px;background:rgba(255,253,248,.75);border:1px solid rgba(232,187,114,.6);text-transform:none;letter-spacing:.04em;font-size:14px}
+html[dir=rtl] .eyebrow{font-size:15px}
+.eb-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(232,187,114,.28);flex:0 0 8px}
+.btn-lg{padding:20px 36px;font-size:16px;min-height:58px}
+.when{display:inline-block;font-style:normal;font-size:12.5px;font-weight:700;color:var(--berry);background:#FCEEF1;border-radius:999px;padding:2px 10px}
+.fd-cite{margin:22px 0 0;color:var(--gold);font-size:15px;font-weight:700;letter-spacing:.04em}
+.launch-line{margin:12px 0 0;font:italic 500 21px/1.4 var(--serif);color:var(--berry)}
+html[dir=rtl] .launch-line{font:400 19px/1.6 var(--ar-display)}
+.sticky-cta{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;display:none;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s;pointer-events:none}
+.sticky-cta.show{opacity:1;transform:none;pointer-events:auto}
+@media (max-width:620px){.sticky-cta{display:flex}.btn-lg{width:100%;padding:18px 20px;font-size:15.5px}.hero .cta-row .btn-ghost{width:100%}}
