@@ -301,12 +301,27 @@
     form.appendChild(box);
   }
 
+  var lastPayload = null;
+  var warmed = false;
+  function warm() {
+    if (warmed) return; warmed = true;
+    var l = document.createElement('link'); l.rel = 'preconnect'; l.href = 'https://formsubmit.co'; l.crossOrigin = '';
+    document.head.appendChild(l);
+  }
+  form.addEventListener('focusin', warm);
+
   function setMsg(text, kind, withMail) {
     msg.className = 'msg ' + (kind || '');
     msg.textContent = text;
     if (withMail) {
       var a = document.createElement('a');
-      a.href = 'mailto:' + CONTACT + '?subject=' + encodeURIComponent('Bloom 40 early access');
+      var body = '';
+      if (lastPayload) {
+        body = 'Name: ' + lastPayload.name + '\nEmail: ' + lastPayload.email + '\nCountry: ' + lastPayload.country +
+          '\nPhone: ' + lastPayload.phone + '\nLanguage: ' + lastPayload.language;
+      }
+      a.href = 'mailto:' + CONTACT + '?subject=' + encodeURIComponent('Bloom 40 early access') +
+        (body ? '&body=' + encodeURIComponent(body) : '');
       a.textContent = CONTACT;
       a.dir = 'ltr';
       msg.appendChild(a);
@@ -343,33 +358,51 @@
     };
 
     btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
     setMsg(m.sending, '');
-    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    lastPayload = payload;
+    if (navigator.onLine === false) { fail(); return; }
     var slowT = setTimeout(function () { setMsg(m.slow, ''); }, 6000);
-    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 90000);
-    fetch(WAITLIST_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload),
-      referrer: location.href.split('#')[0].split('?')[0],
-      referrerPolicy: 'no-referrer-when-downgrade',
-      signal: ctrl ? ctrl.signal : undefined
-    }).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; });
-    }).then(function (res) {
-      clearTimeout(timer); clearTimeout(slowT);
-      if (res.ok && (res.j.success === true || res.j.success === 'true')) {
-        try { localStorage.setItem('bloom40.joined', '1'); } catch (e) {}
-        showThanks();
-      } else {
-        btn.disabled = false;
-        setMsg(m.err, 'err', true);
-        if (window.console) console.warn('Waitlist response', res.j);
-      }
-    }).catch(function () {
-      clearTimeout(timer); clearTimeout(slowT);
+
+    function fail() {
+      clearTimeout(slowT);
       btn.disabled = false;
+      btn.removeAttribute('aria-busy');
       setMsg(m.err, 'err', true);
-    });
+    }
+    function attempt(n) {
+      var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 100000);
+      var t0 = Date.now();
+      fetch(WAITLIST_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload),
+        referrer: location.href.split('#')[0].split('?')[0],
+        referrerPolicy: 'no-referrer-when-downgrade',
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; });
+      }).then(function (res) {
+        clearTimeout(timer);
+        if (res.ok && (res.j.success === true || res.j.success === 'true')) {
+          clearTimeout(slowT);
+          try { localStorage.setItem('bloom40.joined', '1'); } catch (e) {}
+          showThanks();
+        } else if (n < 2 && (res.status >= 500 || res.status === 429)) {
+          if (window.console) console.warn('Waitlist retry', res.status, res.j);
+          setTimeout(function () { attempt(n + 1); }, 1500);
+        } else {
+          if (window.console) console.warn('Waitlist response', res.status, res.j);
+          fail();
+        }
+      }).catch(function () {
+        clearTimeout(timer);
+        // Retry a quick network failure once; a timeout may already have been delivered.
+        if (n < 2 && Date.now() - t0 < 30000) { setTimeout(function () { attempt(n + 1); }, 1500); }
+        else { fail(); }
+      });
+    }
+    attempt(1);
   });
 })();
