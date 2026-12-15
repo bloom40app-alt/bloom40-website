@@ -89,8 +89,9 @@
     'pv.2': 'اقفلي التطبيق، أو نزّلي بياناتكِ، أو احذفيها في أي وقت.',
     'pv.3': 'بلا إعلانات، ولا نبيع المعلومات الشخصية أبداً.',
     'fd.kicker': 'المؤسِّسة',
-    'fd.name': 'د. عبير الدهاوي',
-    'fd.c1': 'جرّاحة أسنان',
+    'fd.name': 'د. عبير الضاوي',
+    'fd.c1': 'دكتورة في طب الأسنان',
+    'fd.c4': 'باحثة في طب الأسنان',
     'fd.c2': 'ماجستير في إدارة الصحة',
     'fd.c3': 'مقيمة في قطر',
     'fd.quote': '«أنشأتُ ازهري لكي تفهم كل امرأة في الخليج تغيّرات الأربعين وما بعدها، بخصوصية، وبلغتها، وبإرشاداتٍ تثق بها.»',
@@ -148,6 +149,7 @@
     'ft.privacy': 'إشعار الخصوصية',
     'ft.disclaimer': 'ازهري رفيقةٌ للعافية، وليس جهازاً طبياً. لا يشخّص أي حالة ولا يعالجها ولا يقي منها، ولا يغني عن استشارة طبيبكِ.',
     'ft.copy': '© ٢٠٢٦ Bloom 40. جميع الحقوق محفوظة.',
+    'rb': 'ما قبل انقطاع الطمث ✦ التوازن الهرموني ✦ التقدّم في العمر بصحة ✦ نومٌ هانئ ✦ القوة ✦ التغذية ✦ الهدوء ✦ الإيمان ✦ الثقة ✦ ',
     'ft.photos': 'صور نمط الحياة: Unsplash.'
   };
 
@@ -232,9 +234,23 @@
     if (e.key === 'ArrowLeft') { rail.scrollBy({ left: -268, behavior: 'smooth' }); e.preventDefault(); }
   });
 
+  // Soft parallax on the hero photo
+  var heroImg = document.querySelector('.arch img');
+  if (heroImg && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () {
+        var y = Math.min(window.scrollY, 900);
+        heroImg.style.transform = 'scale(1.08) translateY(' + (y * 0.06) + 'px)';
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
   // Gentle reveal on scroll
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var els = document.querySelectorAll('.tile, .pillar, .feat-col, .duo-card, .pt, .gulf-list li, .founder-copy, .meet');
+    var els = document.querySelectorAll('.tile, .pillar, .feat-col, .duo-card, .pt, .gulf-list li, .founder > *, .meet, .head-c, .shot');
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
