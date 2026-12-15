@@ -17,7 +17,7 @@
     'nav.partners': 'الشركاء',
     'nav.lang': 'English',
     'nav.cta': 'انضمّي مبكراً',
-    'hero.eyebrow': 'قريباً في ٢٠٢٧ — وُلد في قطر، وصُمّم للنساء في كل مكان.',
+    'hero.eyebrow': 'الإطلاق في ٢٠٢٧ — انضمّي إلى مجتمع الوصول المبكر',
     'hero.title': 'في كل فصلٍ من عمركِ… تُزهرين من جديد',
     'hero.alt': 'In every season of your life, you bloom again.',
     'hero.lead': 'رفيقةٌ قائمة على العلم لمرحلة ما قبل انقطاع الطمث، والتغيّرات الهرمونية، والتقدّم في العمر بصحة، صُمّمت للمرأة في قطر ودول الخليج.',
@@ -25,9 +25,9 @@
     'hero.cta2': 'استكشفي التطبيق',
     'hero.badge': 'الخصوصية بالتصميم',
     'b1.t': 'ثنائي اللغة بالتصميم',
-    'b1.d': 'كل شاشة بالعربية والإنجليزية.',
+    'b1.d': 'صُمّم بالعربية والإنجليزية منذ البداية.',
     'b2.t': 'قائم على العلم',
-    'b2.d': 'مبنيّ على إرشادات صحية منشورة، ويراجعه مختصون قبل إصداره.',
+    'b2.d': 'مبنيّ على إرشادات صحية منشورة، مع مراجعة المختصين قبل الإصدار العام.',
     'b3.t': 'صُمّم للخليج',
     'b3.d': 'الثقافة والمطبخ والإيمان، بعنايةٍ واهتمام.',
     'ch.kicker': 'صُمّم لهذا الفصل من حياتكِ',
@@ -48,7 +48,7 @@
     's.calm': 'الهدوء والنوم',
     's.studios': 'استوديوهات للجسد والعقل',
     's.ramadan': 'رفيقة رمضان',
-    'fa.tag': 'متوفر الآن',
+    'fa.tag': 'متوفر في نسختنا التجريبية الخاصة',
     'fa.1': 'متابعة الأعراض والمزاج والنوم والدورة',
     'fa.2': 'ملخّص صحي تشاركينه مع طبيبكِ',
     'fa.3': 'قائمة الفحوصات والاستعداد لزيارة الطبيب',
@@ -67,7 +67,7 @@
     'gf.kicker': 'التكيّف الثقافي',
     'gf.title': 'صُمّم لقطر ودول الخليج',
     'g1.t': 'العربية أولاً',
-    'g1.d': 'من اليمين إلى اليسار في كل مكان، بصوتٍ دافئ ومحترِم.',
+    'g1.d': 'تصميمٌ من اليمين إلى اليسار، بصوتٍ دافئ ومحترِم.',
     'g2.t': 'المطبخ الخليجي',
     'g2.d': 'أطباقٌ مألوفة، مع أفكارٍ للسحور والإفطار.',
     'g3.t': 'الإيمان، إن شئتِ',
@@ -94,27 +94,27 @@
     'fd.c4': 'باحثة في طب الأسنان',
     'fd.c2': 'ماجستير في إدارة الصحة',
     'fd.c3': 'مقيمة في قطر',
-    'fd.quote': '«بلوغ الأربعين لا ينبغي أن يعني الشعور بأنكِ غير مرئية أو غير مفهومة أو وحيدة. أنشأتُ ازهري لتمكين المرأة من فهم جسدها المتغيّر، واستعادة عافيتها، واحتضان هذا الفصل من حياتها بثقةٍ ومعرفةٍ ورُقيّ.»',
+    'fd.quote': '«أسّستُ ازهري لأن كل امرأة تستحق أن تفهم جسدها المتغيّر، وأن تشعر بالدعم طوال رحلتها، وأن تستقبل التقدّم في العمر بثقةٍ وكرامةٍ وفرح. ورؤيتي أن أجعل دعم صحة المرأة، القائم على العلم والملائم ثقافياً، في متناول النساء في أرجاء العالم العربي.»',
     'fd.cite': '— د. عبير الضاوي، مؤسِّسة ازهري',
     'pt.kicker': 'المستثمرون والشركاء الاستراتيجيون',
-    'pt.title': 'نبني الصحة الرقمية للمرأة في العالم الناطق بالعربية',
-    'pt.p.t': 'الفرصة',
-    'pt.p.d': 'ما قبل انقطاع الطمث وانقطاعه والتقدّم في العمر بصحة تمسّ كل امرأة، ومع ذلك قليلةٌ هي الأدوات الرقمية التي تتحدث العربية أو تعكس ثقافة الخليج.',
-    'pt.b.t': 'ما بنيناه',
-    'pt.b.d': 'تطبيقٌ ثنائي اللغة متكامل لأندرويد وآيفون: متابعة، وملخّصات جاهزة للطبيب، وتغذية، وحركة، وهدوء، مع الخصوصية بالتصميم.',
-    'pt.s.t': 'أين وصلنا',
-    'pt.s.1': 'التطبيق مبنيّ بالعربية والإنجليزية',
-    'pt.s.2': 'نسخة أندرويد التجريبية قيد الاختبار الخاص',
-    'pt.s.3': 'المحتوى الصحي قيد التحضير لمراجعة المختصين',
-    'pt.s.4': 'الإطلاق على Google Play وApp Store',
-    'pt.s.when': 'قريباً في ٢٠٢٧',
-    'pt.m.t': 'من نودّ لقاءهم',
-    'm1': 'المستثمرون',
-    'm2': 'أطباء صحة المرأة',
-    'm3': 'العيادات والمستشفيات',
-    'm4': 'جهات العمل وبرامج العافية',
-    'm5': 'شركات التأمين',
-    'm6': 'شركاء البحث العلمي',
+    'pt.title': 'قطر أولاً، ثم الخليج والعالم العربي.',
+    'r1.t': 'قطر أولاً',
+    'r1.d': 'نُطلق ونتعلّم مع النساء في قطر، حيث وُلد ازهري.',
+    'r2.t': 'التوسّع في الخليج',
+    'r2.d': 'السعودية والإمارات تالياً، مع دعمٍ محلي جاهز في التطبيق، ثم الكويت والبحرين وعُمان.',
+    'r3.t': 'في أرجاء العالم العربي',
+    'r3.d': 'دعمٌ لصحة المرأة قائم على العلم وملائم ثقافياً، بالعربية.',
+    'pt.c.t': 'المرأة مباشرة',
+    'pt.c.d': 'تطبيقٌ ثنائي اللغة على Google Play وApp Store، يبدأ بمجتمع الوصول المبكر.',
+    'pt.e.t': 'جهات العمل',
+    'pt.e.d': 'دعم عافية المرأة في منتصف العمر، ضمن برامج العافية في بيئة العمل.',
+    'pt.h.tag': 'الرعاية الصحية',
+    'pt.h.t': 'العيادات والمستشفيات وشركات التأمين',
+    'pt.h.d': 'شراكات في تثقيف المرضى والملخّصات الصحية الجاهزة للطبيب.',
+    'pt.s.1': 'تطبيقٌ ثنائي اللغة جاهز',
+    'pt.s.2': 'نسخة أندرويد تجريبية خاصة',
+    'pt.s.3': 'التحضير لمراجعة المختصين',
+    'pt.s.4': 'الإطلاق في ٢٠٢٧',
     'pt.cta.b': 'اطلبوا العرض الاستثماري',
     'pt.cta.p': 'كونوا شركاءنا',
     'fq.kicker': 'أسئلة',
@@ -122,11 +122,11 @@
     'q1': 'لمن صُمّم ازهري؟',
     'a1': 'للمرأة في الأربعين وما بعدها، خلال مرحلة ما قبل انقطاع الطمث، وانقطاعه، والسنوات التي تليه.',
     'q2': 'متى سيُطلق التطبيق؟',
-    'a2': 'قريباً في ٢٠٢٧. وُلد في قطر، وصُمّم للنساء في كل مكان. انضمّي إلى مجتمع الوصول المبكر لتعرفي أولاً.',
+    'a2': 'نُطلق التطبيق في ٢٠٢٧. انضمّي إلى مجتمع الوصول المبكر لتعرفي أولاً.',
     'q3': 'كم سيكلّف؟',
     'a3': 'الانضمام إلى الوصول المبكر مجاني، وسنعلن الأسعار قبل الإطلاق.',
     'q4': 'هل التطبيق كله بالعربية؟',
-    'a4': 'نعم. استخدميه كاملاً بالعربية أو الإنجليزية، وبدّلي في أي وقت.',
+    'a4': 'صُمّم التطبيق ليُستخدم كاملاً بالعربية أو الإنجليزية، ويمكنكِ التبديل في أي وقت. ونعمل على تحسين الصياغة العربية النهائية خلال النسخة التجريبية الخاصة.',
     'q5': 'كيف تُحمى معلوماتي الصحية؟',
     'a5': 'تُحفظ سجلّاتكِ الصحية مشفّرةً على هاتفكِ. يمكنكِ قفل التطبيق وتنزيل بياناتكِ وحذفها في أي وقت.',
     'q6': 'هل ازهري استشارة طبية؟',
@@ -145,7 +145,7 @@
     'wl.consent': 'أوافق على أن يراسلني ازهري عبر البريد الإلكتروني بخصوص الوصول المبكر، ويمكنني طلب إزالتي في أي وقت.',
     'wl.submit': 'انضمّي إلى مجتمع الوصول المبكر',
     'sticky.cta': 'انضمّي إلى مجتمع الوصول المبكر',
-    'wl.launch': 'قريباً في ٢٠٢٧ — وُلد في قطر، وصُمّم للنساء في كل مكان.',
+    'wl.launch': 'الإطلاق في ٢٠٢٧ — انضمّي إلى مجتمع الوصول المبكر',
     'wl.fine': 'نستخدم بياناتكِ فقط للتواصل معكِ بخصوص الوصول المبكر، ولا نبيعها أبداً.',
     'wl.plink': 'إشعار الخصوصية',
     'ft.privacy': 'إشعار الخصوصية',
@@ -224,17 +224,26 @@
   setLang(initialLang(), false);
 
 
-  // Screens carousel buttons
+  // Screens carousel: buttons, dots, keys
   var rail = document.getElementById('rail');
+  var shotsEls = rail.querySelectorAll('.shot');
+  var dotsBox = document.getElementById('dots');
+  for (var di = 0; di < shotsEls.length; di++) dotsBox.appendChild(document.createElement('span'));
+  var step = function () { return shotsEls[0].getBoundingClientRect().width + 28; };
+  var go = function (d) { rail.scrollBy({ left: d * step() * (document.documentElement.dir === 'rtl' ? -1 : 1), behavior: 'smooth' }); };
   var rb = document.querySelectorAll('.rail-btn');
-  for (var b = 0; b < rb.length; b++) rb[b].addEventListener('click', function (e) {
-    var d = Number(e.currentTarget.getAttribute('data-dir')) * (document.documentElement.dir === 'rtl' ? -1 : 1);
-    rail.scrollBy({ left: d * 268, behavior: 'smooth' });
-  });
+  for (var b = 0; b < rb.length; b++) rb[b].addEventListener('click', function (e) { go(Number(e.currentTarget.getAttribute('data-dir'))); });
   rail.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight') { rail.scrollBy({ left: 268, behavior: 'smooth' }); e.preventDefault(); }
-    if (e.key === 'ArrowLeft') { rail.scrollBy({ left: -268, behavior: 'smooth' }); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { go(document.documentElement.dir === 'rtl' ? -1 : 1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { go(document.documentElement.dir === 'rtl' ? 1 : -1); e.preventDefault(); }
   });
+  var markDot = function () {
+    var r = rail.getBoundingClientRect(), mid = r.left + r.width / 2, best = 0, bd = 1e9;
+    for (var i = 0; i < shotsEls.length; i++) { var sr = shotsEls[i].getBoundingClientRect(); var d = Math.abs(sr.left + sr.width / 2 - mid); if (d < bd) { bd = d; best = i; } }
+    var ds = dotsBox.children; for (var j = 0; j < ds.length; j++) ds[j].className = j === best ? 'on' : '';
+  };
+  rail.addEventListener('scroll', function () { requestAnimationFrame(markDot); }, { passive: true });
+  markDot();
 
   // Soft parallax on the hero photo
   var heroImg = document.querySelector('.arch img');
@@ -252,7 +261,7 @@
 
   // Gentle reveal on scroll
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var els = document.querySelectorAll('.tile, .pillar, .feat-col, .duo-card, .pt, .gulf-list li, .founder > *, .meet, .head-c, .shot');
+    var els = document.querySelectorAll('.tile, .pillar, .feat-col, .duo-card, .pt, .road li, .gulf-list li, .founder > *, .meet, .head-c');
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });

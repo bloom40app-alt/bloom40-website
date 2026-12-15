@@ -105,9 +105,6 @@ html[dir=rtl] .tile-cap h3{font-size:24px;line-height:1.5}
 .rail::-webkit-scrollbar{display:none}
 .shot{flex:0 0 240px;margin:0;scroll-snap-align:center}
 .shot figcaption{text-align:center;margin-top:16px;font-size:15px;color:var(--muted)}
-.rail-btn{position:absolute;top:45%;z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid var(--border);background:rgba(255,253,248,.95);color:var(--berry);font:400 30px/1 var(--serif);cursor:pointer;box-shadow:0 10px 24px -12px rgba(67,43,61,.5)}
-.rail-btn.prev{inset-inline-start:max(10px,calc((100vw - 1260px)/2))}
-.rail-btn.next{inset-inline-end:max(10px,calc((100vw - 1260px)/2))}
 html[dir=rtl] .rail-btn{transform:scaleX(-1)}
 .feats{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;margin-top:40px}
 .feat-col{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:30px 32px}
@@ -277,7 +274,6 @@ html[dir=rtl] .thanks h3{font-family:var(--ar-display)}
   .brand-ar{font-size:17px}
   .btn-sm{display:none}
   .shot{flex-basis:205px}
-  .rail-btn{display:none}
 }
 
 /* Elegant touches */
@@ -320,3 +316,42 @@ html[dir=rtl] .launch-line{font:400 19px/1.6 var(--ar-display)}
 .sticky-cta{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;display:none;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s;pointer-events:none}
 .sticky-cta.show{opacity:1;transform:none;pointer-events:auto}
 @media (max-width:620px){.sticky-cta{display:flex}.btn-lg{width:100%;padding:18px 20px;font-size:15.5px}.hero .cta-row .btn-ghost{width:100%}}
+
+/* Roadmap + business lines */
+.road{list-style:none;padding:0;margin:56px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;position:relative}
+.road::before{content:"";position:absolute;top:26px;left:8%;right:8%;height:1px;background:linear-gradient(90deg,rgba(232,187,114,0),var(--gold),rgba(232,187,114,0))}
+.road li{text-align:center;position:relative}
+.road-n{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 16px;border-radius:50%;background:var(--ivory);border:1px solid var(--gold);font:500 24px/1 var(--serif);color:var(--berry)}
+.road h3{font:500 28px/1.2 var(--serif);margin:0 0 6px;color:var(--berry)}
+html[dir=rtl] .road h3{font-size:24px;line-height:1.5}
+.road p{margin:0 auto;max-width:300px;color:var(--muted);font-size:15.5px}
+.pt-tag{margin:0 0 10px!important;font:700 12px/1 var(--sans)!important;letter-spacing:.2em;color:var(--gold-ink)!important;text-transform:uppercase}
+html[dir=rtl] .pt-tag{font-family:var(--ar-sans)!important;letter-spacing:0;font-size:14px!important}
+.steps-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin:0 0 26px}
+.steps-row li{padding:0;padding-inline-start:24px}
+.steps-row li::after{display:none}
+.steps-row li::before{top:6px;inset-inline-start:0}
+/* Rail navigation */
+.rail-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:8px}
+.rail-btn{position:static;width:48px;height:48px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--berry);font:400 30px/1 var(--serif);cursor:pointer;box-shadow:0 10px 24px -14px rgba(67,43,61,.5);display:grid;place-items:center;padding:0 0 4px}
+.rail-btn:hover{border-color:var(--rosegold)}
+.dots{display:flex;gap:8px}
+.dots span{width:7px;height:7px;border-radius:999px;background:var(--border);transition:all .3s}
+.dots span.on{width:24px;background:var(--berry)}
+@media (max-width:1020px){.road{grid-template-columns:1fr;gap:30px}.road::before{display:none}}
+@media (max-width:620px){
+  .rail-btn{display:grid}
+  .rail{padding-top:36px;gap:18px}
+  .shot{flex-basis:72vw;max-width:270px}
+  .head-c{padding-inline:4px}
+  .tiles{margin-top:36px}
+  .feats{margin-top:28px}
+  .gulf-list{margin-top:30px}
+  .pt-grid{margin-top:34px}
+  .road{margin-top:36px}
+  .hero-art{margin-top:8px}
+  h2{font-size:clamp(32px,8.6vw,40px)}
+  html[dir=rtl] h2{font-size:clamp(27px,7.4vw,34px)}
+  .eyebrow{font-size:13px;padding:8px 14px}
+  .creds li{font-size:13px;padding:7px 12px}
+}
