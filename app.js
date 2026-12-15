@@ -158,6 +158,7 @@
   var MSG = {
     en: {
       sending: 'Sending…',
+      slow: 'Still sending, this can take up to a minute. Please keep this page open…',
       required: 'Please fill in your first name, a valid email and your country, and tick the consent box.',
       okTitle: 'Thank you, you are on the list',
       okBody: 'We will email you when your early-access invitation is ready.',
@@ -166,6 +167,7 @@
     },
     ar: {
       sending: 'جارٍ الإرسال…',
+      slow: 'ما زال الإرسال جارياً، وقد يستغرق حتى دقيقة. يُرجى إبقاء الصفحة مفتوحة…',
       required: 'يرجى كتابة اسمكِ الأول وبريدٍ إلكتروني صحيح واختيار بلدكِ، ثم تأكيد الموافقة.',
       okTitle: 'شكراً لكِ، أنتِ على القائمة',
       okBody: 'سنراسلكِ عندما تصبح دعوتكِ للوصول المبكر جاهزة.',
@@ -343,16 +345,19 @@
     btn.disabled = true;
     setMsg(m.sending, '');
     var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    var slowT = setTimeout(function () { setMsg(m.slow, ''); }, 6000);
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 90000);
     fetch(WAITLIST_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(payload),
+      referrer: location.href.split('#')[0].split('?')[0],
+      referrerPolicy: 'no-referrer-when-downgrade',
       signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; });
     }).then(function (res) {
-      clearTimeout(timer);
+      clearTimeout(timer); clearTimeout(slowT);
       if (res.ok && (res.j.success === true || res.j.success === 'true')) {
         try { localStorage.setItem('bloom40.joined', '1'); } catch (e) {}
         showThanks();
@@ -362,7 +367,7 @@
         if (window.console) console.warn('Waitlist response', res.j);
       }
     }).catch(function () {
-      clearTimeout(timer);
+      clearTimeout(timer); clearTimeout(slowT);
       btn.disabled = false;
       setMsg(m.err, 'err', true);
     });
