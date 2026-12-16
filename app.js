@@ -6,7 +6,10 @@
   // sends an activation email to this address, and every sign-up after that
   // arrives there as an email. To hide the address, replace it with the random
   // alias FormSubmit gives you after activation.
-  var WAITLIST_ENDPOINT = 'https://formsubmit.co/ajax/bloom40.app@gmail.com';
+  // Web3Forms (fast, free). Paste the public access key from web3forms.com here.
+  // While it is empty, the form keeps using FormSubmit.
+  var WEB3FORMS_KEY = 'a961cc4a-ee81-4482-8781-26f740cba128';
+  var WAITLIST_ENDPOINT = WEB3FORMS_KEY ? 'https://api.web3forms.com/submit' : 'https://formsubmit.co/ajax/bloom40.app@gmail.com';
   var CONTACT = 'bloom40.app@gmail.com';
 
   var AR = {
@@ -305,7 +308,7 @@
   var warmed = false;
   function warm() {
     if (warmed) return; warmed = true;
-    var l = document.createElement('link'); l.rel = 'preconnect'; l.href = 'https://formsubmit.co'; l.crossOrigin = '';
+    var l = document.createElement('link'); l.rel = 'preconnect'; l.href = WAITLIST_ENDPOINT.split('/').slice(0, 3).join('/'); l.crossOrigin = '';
     document.head.appendChild(l);
   }
   form.addEventListener('focusin', warm);
@@ -356,6 +359,13 @@
       _template: 'table',
       _captcha: 'false'
     };
+    if (WEB3FORMS_KEY) {
+      payload.access_key = WEB3FORMS_KEY;
+      payload.subject = payload._subject;
+      payload.from_name = 'Bloom 40 website';
+      payload.botcheck = false; // Web3Forms spam honeypot
+      delete payload._subject; delete payload._template; delete payload._captcha;
+    }
 
     btn.disabled = true;
     btn.setAttribute('aria-busy', 'true');
