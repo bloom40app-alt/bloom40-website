@@ -354,11 +354,15 @@ html[dir=rtl] .pt-tag{font-family:var(--ar-sans)!important;letter-spacing:0;font
   .creds li{font-size:13px;padding:7px 12px}
 }
 
-/* Team (two co-founders, photos to be added later) */
-.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;width:100%;margin:10px 0 0}
-.member{padding:34px 24px;border-radius:28px;border:1px solid rgba(232,187,114,.4);background:rgba(255,247,233,.06)}
-.member .fd-name{font-size:clamp(28px,3.2vw,38px);line-height:1.15}
-.member .role{margin:10px 0 0;color:var(--gold);font-weight:700}
-.member .creds{margin:18px 0 0}
-.team-place{margin:22px 0 30px;color:#FFF7E9}
-@media (max-width:720px){.team{grid-template-columns:1fr;gap:18px}}
+/* Founders (photos to be added later) */
+.team-title{color:#FFF7E9;margin:0}
+.team-sub,.team-line{font:italic 500 21px/1.5 var(--serif);color:#F6D9B8;margin:12px 0 0}
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;width:100%;margin:34px 0 0}
+.member{padding:36px 26px;border-radius:30px;border:1.5px solid rgba(232,187,114,.6)}
+.member .fd-name{font-size:clamp(29px,3.2vw,38px);line-height:1.2;margin:0}
+.member .role{margin:12px 0 0;color:var(--gold);font-weight:700;font-size:17px}
+.facts{list-style:none;margin:26px 0 0;padding:26px 0 0;border-top:1px solid rgba(255,247,233,.32);display:grid;gap:14px}
+.facts li{color:#FFF7E9;font-size:17px;line-height:1.5}
+.team-line{margin:34px 0 34px}
+html[dir=rtl] .team-sub,html[dir=rtl] .team-line{font-style:normal}
+@media (max-width:760px){.team{grid-template-columns:1fr;gap:20px}}
