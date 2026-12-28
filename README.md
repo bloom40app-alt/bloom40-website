@@ -13,7 +13,7 @@ It is a static site, completely separate from the mobile app: no app code, keys 
 - `privacy.html` – bilingual privacy notice for the waitlist (needs a legal check before launch).
 - `assets/screens/` – real screenshots of the app (latest build, 15 Dec 2026), `en-*` and `ar-*`.
 - `assets/brand/` – lotus logo, icons and the social-share image.
-- `assets/photos/` – the founder's headshot (used with her permission) and lifestyle photos.
+- `assets/photos/` – lifestyle photos. Founder photos will be added later.
 
 ## Photo credits
 Lifestyle photos are from Unsplash under the [Unsplash License](https://unsplash.com/license) (free for commercial use, no permission needed):
