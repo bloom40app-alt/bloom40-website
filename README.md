@@ -11,7 +11,7 @@ It is a static site, completely separate from the mobile app: no app code, keys 
 - `styles.css` – the Bloom 40 "radiant luxury" palette and fonts (Cormorant Garamond, Lato, Amiri).
 - `app.js` – language switch, Arabic text and the waitlist form.
 - `privacy.html` – bilingual privacy notice for the waitlist (needs a legal check before launch).
-- `assets/screens/` – real screenshots of the app (version 0.5.1, 28 Dec 2026, from the browser preview), `en-*` and `ar-*`.
+- `assets/screens/` – real screenshots of the app (version 0.27.0, 30 Dec 2026, from the browser preview), `en-*` and `ar-*`.
 - `assets/brand/` – lotus logo, icons and the social-share image.
 - `assets/photos/` – lifestyle photos. Founder photos will be added later.
 
